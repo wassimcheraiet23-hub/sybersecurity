@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Security Login</title>
+
+<style>
+body{
+    font-family: Arial;
+    b);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    background:#111;
+    padding:40px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 0 20px #00ffcc;
+}
+
+h1{
+    color:#00ffcc;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    width:95%;
+    padding:10px;
+    background:#00ffcc;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00ffaa;
+}
+
+#dashboard{
+    display:none;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="login">
+<h1>Cyber Security</h1>
+<p>بوابة تسجيل الدخول</p>
+
+<input type="text" id="user" placeholder="اسم المستخدم">
+<input type="password" id="pass" placeholder="كلمة المرور">
+
+<button onclick="login()">تسجيل الدخول</button>
+
+<p id="msg"></p>
+</div>
+
+<div class="container" id="dashboard">
+<h1>مرحبا بك</h1>
+<p>في منصة الأمن السيبراني</p>
+
+<h3>Cyber Security Topics</h3>
+<p>✔ حماية الشبكات</p>
+<p>✔ اختبار الاختراق</p>
+<p>✔ التشفير</p>
+<p>✔ تحليل البرمجيات الخبيثة</p>
+
+<button onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<script>
+function login(){
+
+let username = document.getElementById("user").value;
+let password = document.getElementById("pass").value;
+
+if(username==="admin" && password==="admin"){
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+}
+else{
+document.getElementById("msg").innerHTML="بيانات الدخول غير صحيحة";
+}
+}
+
+function logout(){
+document.getElementById("login").style.display="block";
+document.getElementById("dashboard").style.display="none";
+}
+</script>
+
+</body>
+</html>
